@@ -15,17 +15,26 @@ LINE = (
 )
 
 
+def check(line: str) -> str:
+    """Return the line only if it fits the gate: one line, 1-120 chars."""
+    if "\n" in line or not line.strip():
+        raise ValueError("entry must be one non-blank line")
+    if not 1 <= len(line) <= 120:
+        raise ValueError(f"entry is {len(line)} characters, over the 120 cap")
+    return line
+
+
 def main() -> None:
-    assert 1 <= len(LINE) <= 120, len(LINE)
+    line = check(LINE)
     out = Path("/output/entry.txt")
     try:
         out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(LINE, encoding="utf-8")
+        out.write_text(line, encoding="utf-8")
     except OSError:
         local = Path("output/entry.txt")
         local.parent.mkdir(parents=True, exist_ok=True)
-        local.write_text(LINE, encoding="utf-8")
-    print(LINE)
+        local.write_text(line, encoding="utf-8")
+    print(line)
 
 
 if __name__ == "__main__":
